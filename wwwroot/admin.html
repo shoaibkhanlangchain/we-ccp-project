@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoDrive | Admin Dashboard Portal</title>
+    <meta name="description" content="Manage bookings, status, and records.">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header class="navbar">
+        <a href="index.html" class="logo">
+            <span class="logo-dot"></span> EcoDrive
+        </a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="services.html">EVs & Services</a></li>
+            <li><a href="contact.html">Book Now</a></li>
+            <li><a href="admin.html" class="active">Admin Panel</a></li>
+        </ul>
+        <button onclick="window.location.href='contact.html'" class="nav-btn">Reserve EV</button>
+    </header>
+
+    <!-- Admin Page -->
+    <section class="admin-page">
+        
+        <!-- Auth Wall (WP2 Permissions management) -->
+        <div id="admin-auth" class="admin-login">
+            <h2>Authorized Access Only</h2>
+            <p>Please enter the administrative passcode to manage reservations.</p>
+            <form id="admin-login-form">
+                <div class="form-group" style="margin-bottom: 1.5rem;">
+                    <input type="password" id="adminPasscode" class="form-control" placeholder="Passcode (hint: admin2026)" required style="text-align: center;">
+                </div>
+                <button type="submit" class="btn-primary" style="width: 100%;">Unlock Dashboard</button>
+            </form>
+        </div>
+
+        <!-- Dashboard Workspace (Hidden by default) -->
+        <div id="admin-dashboard" style="display: none;">
+            
+            <div class="dashboard-header">
+                <div>
+                    <h2>Control Dashboard</h2>
+                    <p>Track, approve, and manage customer EV rentals and workshop bookings.</p>
+                </div>
+                <div style="display: flex; gap: 1rem;">
+                    <button id="btn-refresh" class="btn-secondary" style="padding: 0.6rem 1.2rem; display: flex; align-items: center; gap: 0.5rem;">
+                        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M23 4v6h-6M1 20v-6h6M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+                        Refresh Data
+                    </button>
+                    <button id="btn-logout" class="btn-secondary" style="padding: 0.6rem 1.2rem; border-color: rgba(239, 68, 68, 0.3); color: var(--danger);">
+                        Logout
+                    </button>
+                </div>
+            </div>
+
+            <!-- Stats grid -->
+            <div class="dashboard-stats">
+                <div class="stat-card">
+                    <span class="stat-title">Total Bookings</span>
+                    <span class="stat-value" id="stat-total">0</span>
+                    <span class="stat-foot" id="stat-total-sub">All inquiries</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-title">Active Rentals</span>
+                    <span class="stat-value" id="stat-rentals" style="color: var(--accent-secondary);">0</span>
+                    <span class="stat-foot" style="color: var(--accent-secondary);">EV rentals</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-title">Workshop Slots</span>
+                    <span class="stat-value" id="stat-services" style="color: var(--warning);">0</span>
+                    <span class="stat-foot" style="color: var(--warning);">Diagnostics slots</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-title">Projected Revenue</span>
+                    <span class="stat-value" id="stat-revenue" style="color: var(--accent-primary);">$0</span>
+                    <span class="stat-foot" style="color: var(--accent-primary);">Confirmed/Completed</span>
+                </div>
+            </div>
+
+            <!-- Bookings Table -->
+            <h3 style="margin-bottom: 1rem; font-size: 1.4rem;">Customer Bookings</h3>
+            <div class="admin-table-container">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Customer Name</th>
+                            <th>Contact Info</th>
+                            <th>Type</th>
+                            <th>Vehicle / Service</th>
+                            <th>Date</th>
+                            <th>Qty / Days</th>
+                            <th>Total Price</th>
+                            <th>Status</th>
+                            <th style="text-align: center;">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="bookings-table-body">
+                        <!-- Loaded dynamically via Fetch API in JS -->
+                        <tr>
+                            <td colspan="10" style="text-align: center; padding: 3rem; color: var(--text-secondary);">
+                                Loading reservations...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <a href="#" class="logo" style="margin-bottom: 1.5rem; display: inline-flex;">
+                    <span class="logo-dot"></span> EcoDrive
+                </a>
+                <p>Premium Web Engineering CCP project utilizing HTML, CSS, JavaScript, and an ASP.NET Core database backend.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="services.html">EV Catalog</a></li>
+                    <li><a href="contact.html">Book Now</a></li>
+                    <li><a href="admin.html">Admin Dashboard</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Services</h4>
+                <ul>
+                    <li><a href="services.html?filter=rental">EV Rentals</a></li>
+                    <li><a href="services.html?filter=service">Battery Diagnostic</a></li>
+                    <li><a href="services.html?filter=service">Supercharger Slot</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Join Our Newsletter</h4>
+                <p>Stay up to date with new EV additions and promotions.</p>
+                <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Subscribed!');">
+                    <input type="email" placeholder="Enter your email" required>
+                    <button type="submit">Join</button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 EcoDrive Technologies. All rights reserved.</p>
+            <p>Developed for Web Engineering Complex Computing Problem (CCP) Assignment.</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

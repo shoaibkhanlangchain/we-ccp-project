@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoDrive | Booking & Contact</title>
+    <meta name="description" content="Reserve a rental EV or book your vehicle service slot using our easy online form.">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header class="navbar">
+        <a href="index.html" class="logo">
+            <span class="logo-dot"></span> EcoDrive
+        </a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="services.html">EVs & Services</a></li>
+            <li><a href="contact.html" class="active">Book Now</a></li>
+            <li><a href="admin.html">Admin Panel</a></li>
+        </ul>
+        <button onclick="window.location.href='contact.html'" class="nav-btn">Reserve EV</button>
+    </header>
+
+    <!-- Booking Page Layout -->
+    <section class="booking-page">
+        <div class="section-header">
+            <h2>Book Your Experience</h2>
+            <p>Fill out the form below to secure your rental reservation or diagnostic slot. Our team will contact you for final details.</p>
+        </div>
+
+        <div class="booking-layout">
+            <!-- Booking Form -->
+            <div class="form-container">
+                <h3>Reservation Form</h3>
+                <form id="booking-form" novalidate>
+                    <div class="form-grid">
+                        
+                        <!-- Full Name -->
+                        <div class="form-group">
+                            <label for="fullName">Full Name</label>
+                            <input type="text" id="fullName" class="form-control" placeholder="John Doe" required>
+                        </div>
+
+                        <!-- Email -->
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" class="form-control" placeholder="john@example.com" required>
+                        </div>
+
+                        <!-- Phone -->
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" class="form-control" placeholder="+1 (555) 000-0000" required>
+                        </div>
+
+                        <!-- Booking Type -->
+                        <div class="form-group">
+                            <label for="bookingType">Booking Type</label>
+                            <select id="bookingType" class="form-control" required>
+                                <option value="Rental" selected>EV Rental</option>
+                                <option value="Service">Maintenance Service</option>
+                            </select>
+                        </div>
+
+                        <!-- EV / Service Model Selection (populated dynamically in JS) -->
+                        <div class="form-group">
+                            <label for="evModel">Select Vehicle / Service</label>
+                            <select id="evModel" class="form-control" required>
+                                <!-- Will be loaded by JS based on Booking Type -->
+                            </select>
+                        </div>
+
+                        <!-- Date -->
+                        <div class="form-group">
+                            <label for="bookingDate">Start Date</label>
+                            <input type="date" id="bookingDate" class="form-control" required>
+                        </div>
+
+                        <!-- Duration (Days for rent, slots for services) -->
+                        <div class="form-group">
+                            <label for="daysOrSlots" id="duration-label">Rental Duration (Days)</label>
+                            <input type="number" id="daysOrSlots" class="form-control" min="1" max="30" value="1" required>
+                        </div>
+
+                        <!-- Price Calculation Summary -->
+                        <div class="form-group-full form-summary">
+                            <span class="summary-txt">Estimated Price: <span id="summary-calc-details">$150 x 1 Day</span></span>
+                            <span class="summary-price" id="summary-total-price">$150.00</span>
+                        </div>
+
+                    </div>
+                    
+                    <button type="submit" class="btn-primary btn-submit">Submit Reservation</button>
+                </form>
+            </div>
+
+            <!-- Sidebar details -->
+            <div class="contact-sidebar">
+                <div class="contact-card">
+                    <h3>Contact Information</h3>
+                    <div class="contact-details">
+                        <div class="detail-item">
+                            <div class="detail-icon">
+                                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                            </div>
+                            <div class="detail-txt">
+                                <h4>Phone</h4>
+                                <p>+1 (555) 374-8397</p>
+                            </div>
+                        </div>
+
+                        <div class="detail-item">
+                            <div class="detail-icon">
+                                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><path d="m22 6-10 7L2 6"/></svg>
+                            </div>
+                            <div class="detail-txt">
+                                <h4>Email</h4>
+                                <p>support@ecodrive.com</p>
+                            </div>
+                        </div>
+
+                        <div class="detail-item">
+                            <div class="detail-icon">
+                                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2a8 8 0 0 0-8 8c0 5.25 8 12 8 12s8-6.75 8-12a8 8 0 0 0-8-8z"/><circle cx="12" cy="10" r="3"/></svg>
+                            </div>
+                            <div class="detail-txt">
+                                <h4>Headquarters</h4>
+                                <p>100 Innovation Way, Silicon Valley, CA</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mock Map visual -->
+                <div class="map-mock">
+                    <div class="map-overlay">
+                        <div class="map-marker"></div>
+                        <h4 style="font-size: 1rem; margin-bottom: 0.2rem;">EcoDrive Silicon Valley</h4>
+                        <p style="font-size: 0.8rem; color: var(--text-secondary);">Interactive Hub & Charging Yard</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <a href="#" class="logo" style="margin-bottom: 1.5rem; display: inline-flex;">
+                    <span class="logo-dot"></span> EcoDrive
+                </a>
+                <p>Premium Web Engineering CCP project utilizing HTML, CSS, JavaScript, and an ASP.NET Core database backend.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="services.html">EV Catalog</a></li>
+                    <li><a href="contact.html">Book Now</a></li>
+                    <li><a href="admin.html">Admin Dashboard</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Services</h4>
+                <ul>
+                    <li><a href="services.html?filter=rental">EV Rentals</a></li>
+                    <li><a href="services.html?filter=service">Battery Diagnostic</a></li>
+                    <li><a href="services.html?filter=service">Supercharger Slot</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Join Our Newsletter</h4>
+                <p>Stay up to date with new EV additions and promotions.</p>
+                <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Subscribed!');">
+                    <input type="email" placeholder="Enter your email" required>
+                    <button type="submit">Join</button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 EcoDrive Technologies. All rights reserved.</p>
+            <p>Developed for Web Engineering Complex Computing Problem (CCP) Assignment.</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

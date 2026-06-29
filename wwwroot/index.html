@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoDrive | Premium EV Rental & Service Portal</title>
+    <meta name="description" content="Experience the future of mobility with EcoDrive. Premium Electric Vehicles for rent and professional maintenance slot bookings.">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header class="navbar" id="main-nav">
+        <a href="index.html" class="logo">
+            <span class="logo-dot"></span> EcoDrive
+        </a>
+        <ul class="nav-links">
+            <li><a href="index.html" class="active">Home</a></li>
+            <li><a href="services.html">EVs & Services</a></li>
+            <li><a href="contact.html">Book Now</a></li>
+            <li><a href="admin.html">Admin Panel</a></li>
+        </ul>
+        <button onclick="window.location.href='contact.html'" class="nav-btn">Reserve EV</button>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="card-tag">Sustainable Mobility</div>
+            <h1>Experience The<br><span>Electric Revolution</span></h1>
+            <p>Rent high-performance electric vehicles or schedule certified EV diagnostics and slot maintenance. Drive carbon-free, save resources, and experience next-level performance.</p>
+            <div class="hero-btns">
+                <button onclick="window.location.href='services.html'" class="btn-primary">Browse Fleet</button>
+                <button onclick="window.location.href='contact.html'" class="btn-secondary">Book Service Slot</button>
+            </div>
+        </div>
+        
+        <div class="hero-visual">
+            <div class="hero-card">
+                <div class="card-tag">Hot Pick</div>
+                <h3>Tesla Model S Plaid</h3>
+                <p>Triple-motor setup producing 1,020 hp. Available for immediate rental.</p>
+                <div class="spec-list">
+                    <div class="spec-item">
+                        <span class="spec-label">Range</span>
+                        <span class="spec-val">637 km (EPA)</span>
+                    </div>
+                    <div class="spec-item">
+                        <span class="spec-label">0-100 km/h</span>
+                        <span class="spec-val">2.1s</span>
+                    </div>
+                    <div class="spec-item">
+                        <span class="spec-label">Charging Speed</span>
+                        <span class="spec-val">322km in 15m</span>
+                    </div>
+                </div>
+                <button onclick="window.location.href='contact.html?model=Tesla%20Model%20S%20Plaid'" class="btn-primary" style="width: 100%; padding: 0.7rem;">Rent This Car</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Eco Calculator Section -->
+    <section class="calc-section">
+        <div class="section-header">
+            <h2>Calculate Your Impact</h2>
+            <p>See how much carbon emission (CO2) you save by switching to an electric vehicle for your daily commute.</p>
+        </div>
+        
+        <div class="calc-container">
+            <div class="calc-input-group">
+                <div class="calc-field">
+                    <label for="distance-range">Commute Distance: <span id="distance-val">50</span> km / day</label>
+                    <input type="range" id="distance-range" min="10" max="300" value="50" class="range-input">
+                </div>
+                <div class="calc-field">
+                    <label for="car-type">Typical Internal Combustion Engine (ICE) Efficiency:</label>
+                    <select id="car-type" class="form-control" style="background-color: var(--bg-main);">
+                        <option value="0.12">Compact Car (Avg. 120g CO2/km)</option>
+                        <option value="0.16" selected>Sedan / Crossover (Avg. 160g CO2/km)</option>
+                        <option value="0.22">Large SUV / Truck (Avg. 220g CO2/km)</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="calc-result">
+                <span class="result-num" id="co2-saving">2.9</span>
+                <span class="result-unit">Metric Tons CO2 Saved</span>
+                <p style="font-size: 0.85rem; color: var(--text-secondary);">Estimated yearly savings compared to standard gas-powered vehicles.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <a href="#" class="logo" style="margin-bottom: 1.5rem; display: inline-flex;">
+                    <span class="logo-dot"></span> EcoDrive
+                </a>
+                <p>Premium Web Engineering CCP project utilizing HTML, CSS, JavaScript, and an ASP.NET Core database backend.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="services.html">EV Catalog</a></li>
+                    <li><a href="contact.html">Book Rental / Service</a></li>
+                    <li><a href="admin.html">Admin Dashboard</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Services</h4>
+                <ul>
+                    <li><a href="services.html?filter=rental">EV Rentals</a></li>
+                    <li><a href="services.html?filter=service">Battery Diagnostic</a></li>
+                    <li><a href="services.html?filter=service">Supercharger Slot</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Join Our Newsletter</h4>
+                <p>Stay up to date with new EV additions and promotions.</p>
+                <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Subscribed!');">
+                    <input type="email" placeholder="Enter your email" required>
+                    <button type="submit">Join</button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 EcoDrive Technologies. All rights reserved.</p>
+            <p>Developed for Web Engineering Complex Computing Problem (CCP) Assignment.</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoDrive | EVs & Services Catalog</title>
+    <meta name="description" content="Browse our luxury electric vehicle fleet and book certified diagnostics slot.">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header class="navbar">
+        <a href="index.html" class="logo">
+            <span class="logo-dot"></span> EcoDrive
+        </a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="services.html" class="active">EVs & Services</a></li>
+            <li><a href="contact.html">Book Now</a></li>
+            <li><a href="admin.html">Admin Panel</a></li>
+        </ul>
+        <button onclick="window.location.href='contact.html'" class="nav-btn">Reserve EV</button>
+    </header>
+
+    <!-- Services Catalog -->
+    <section class="services-page">
+        <div class="section-header">
+            <h2>Our Fleet & Services</h2>
+            <p>Select from our high-performance electric vehicles for rentals, or schedule professional EV diagnostic and tuning services.</p>
+        </div>
+
+        <!-- Filter Controls (JS Interactivity) -->
+        <div class="filter-container">
+            <button class="filter-btn active" data-filter="all">Show All</button>
+            <button class="filter-btn" data-filter="rental">EV Rentals</button>
+            <button class="filter-btn" data-filter="service">Maintenance Services</button>
+        </div>
+
+        <!-- Catalog Grid -->
+        <div class="catalog-grid" id="catalog-grid">
+            
+            <!-- Card 1: Tesla Model S -->
+            <div class="ev-card" data-category="rental">
+                <div class="ev-image">
+                    <!-- Clean SVG icon for EV -->
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3C13 6.9 11.8 6.5 11 6.5H5c-.8 0-1.8.5-2.2 1.2L1.1 11.4c-.1.2-.1.4-.1.6v4c0 .6.4 1 1 1h2m10 0h4" stroke-linecap="round" stroke-linejoin="round"/>
+                        <circle cx="7" cy="17" r="2"/>
+                        <circle cx="17" cy="17" r="2"/>
+                        <path d="M7 11h4V8H7v3z" fill="currentColor" opacity="0.1"/>
+                    </svg>
+                </div>
+                <div class="ev-info">
+                    <div class="ev-header">
+                        <h3 class="ev-name">Tesla Model S Plaid</h3>
+                        <span class="ev-type-badge">Luxury Sedan</span>
+                    </div>
+                    <p class="ev-desc">High luxury meeting unmatched tri-motor performance. Full autopilot capability enabled.</p>
+                    <div class="ev-specs">
+                        <div class="spec-point">
+                            <span class="spec-pt-label">Range</span>
+                            <span class="spec-pt-val">637 km</span>
+                        </div>
+                        <div class="spec-point">
+                            <span class="spec-pt-label">Power</span>
+                            <span class="spec-pt-val">1,020 HP</span>
+                        </div>
+                        <div class="spec-point">
+                            <span class="spec-pt-label">0-100 km/h</span>
+                            <span class="spec-pt-val">2.1s</span>
+                        </div>
+                        <div class="spec-point">
+                            <span class="spec-pt-label">Charge Speed</span>
+                            <span class="spec-pt-val">250 kW Max</span>
+                        </div>
+                    </div>
+                    <div class="ev-footer">
+                        <div class="ev-price">
+                            <span class="price-amount">$150</span>
+                            <span class="price-unit">/ day</span>
+                        </div>
+                        <button onclick="bookItem('Rental', 'Tesla Model S Plaid', 150)" class="card-btn">Rent Now</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 2: Tesla Model Y -->
+            <div class="ev-card" data-category="rental">
+                <div class="ev-image">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3C13 6.9 11.8 6.5 11 6.5H5c-.8 0-1.8.5-2.2 1.2L1.1 11.4c-.1.2-.1.4-.1.6v4c0 .6.4 1 1 1h2m10 0h4" stroke-linecap="round" stroke-linejoin="round"/>
+                        <circle cx="7" cy="17" r="2"/>
+                        <circle cx="17" cy="17" r="2"/>
+                    </svg>
+                </div>
+                <div class="ev-info">
+                    <div class="ev-header">
+                        <h3 class="ev-name">Tesla Model Y Long Range</h3>
+                        <span class="ev-type-badge">Compact SUV</span>
+                    </div>
+                    <p class="ev-desc">Spacious cabin, versatile cargo layout, and reliable dual-motor AWD system.</p>
+                    <div class="ev-specs">
+                        <div class="spec-point">
+                            <span class="spec-pt-label">Range</span>
+                            <span class="spec-pt-val">533 km</span>
+                        </div>
+                        <div class="spec-point">
+                            <span class="spec-pt-label">Cargo Space</span>
+                            <span class="spec-pt-val">2,100 L</span>
+                        </div>
+                        <div class="spec-point">
+                            <span class="spec-pt-label">0-100 km/h</span>
+                            <span class="spec-pt-val">4.8s</span>
+                        </div>
+                        <div class="spec-point">
+                            <span class="spec-pt-label">Drive Type</span>
+                            <span class="spec-pt-val">Dual Motor AWD</span>
+                        </div>
+                    </div>
+                    <div class="ev-footer">
+                        <div class="ev-price">
+                            <span class="price-amount">$110</span>
+                            <span class="price-unit">/ day</span>
+                        </div>
+                        <button onclick="bookItem('Rental', 'Tesla Model Y Long Range', 110)" class="card-btn">Rent Now</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 3: Nissan Leaf -->
+            <div class="ev-card" data-category="rental">
+                <div class="ev-image">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3C13 6.9 11.8 6.5 11 6.5H5c-.8 0-1.8.5-2.2 1.2L1.1 11.4c-.1.2-.1.4-.1.6v4c0 .6.4 1 1 1h2m10 0h4" stroke-linecap="round" stroke-linejoin="round"/>
+                        <circle cx="7" cy="17" r="2"/>
+                        <circle cx="17" cy="17" r="2"/>
+                    </svg>
+                </div>
+                <div class="ev-info">
+                    <div class="ev-header">
+                        <h3 class="ev-name">Nissan Leaf eV+</h3>
+                        <span class="ev-type-badge">Compact Hatchback</span>
+                    </div>
+                    <p class="ev-desc">The perfect zero-emission commuter vehicle. Quick steering and intuitive single-pedal e-pedal drive.</p>
+                    <div class="ev-specs">
+                        <div class="spec-point">
+                            <span class="spec-pt-label">Range</span>
+                            <span class="spec-pt-val">385 km</span>
+                        </div>
+                        <div class="spec-point">
+                            <span class="spec-pt-label">Battery</span>
+                            <span class="spec-pt-val">62 kWh</span>
+                        </div>
+                        <div class="spec-point">
+                            <span class="spec-pt-label">Seats</span>
+                            <span class="spec-pt-val">5 Adults</span>
+                        </div>
+                        <div class="spec-point">
+                            <span class="spec-pt-label">Charging</span>
+                            <span class="spec-pt-val">50 kW CHAdeMO</span>
+                        </div>
+                    </div>
+                    <div class="ev-footer">
+                        <div class="ev-price">
+                            <span class="price-amount">$65</span>
+                            <span class="price-unit">/ day</span>
+                        </div>
+                        <button onclick="bookItem('Rental', 'Nissan Leaf eV+', 65)" class="card-btn">Rent Now</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 4: Battery Health Diagnostics -->
+            <div class="ev-card" data-category="service">
+                <div class="ev-image">
+                    <!-- Clean SVG icon for battery diagnostic service -->
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <rect x="2" y="7" width="16" height="12" rx="2" ry="2"/>
+                        <path d="M22 11v2"/>
+                        <path d="M6 13h4M8 11v4"/>
+                        <path d="M12 13h2"/>
+                    </svg>
+                </div>
+                <div class="ev-info">
+                    <div class="ev-header">
+                        <h3 class="ev-name">EV Battery Deep Diagnostics</h3>
+                        <span class="ev-type-badge">Tuning Service</span>
+                    </div>
+                    <p class="ev-desc">Advanced analysis of cell voltages, state of health (SoH), internal resistance, and capacity validation.</p>
+                    <div class="ev-specs">
+                        <div class="spec-point">
+                            <span class="spec-pt-label">Duration</span>
+                            <span class="spec-pt-val">2.5 Hours</span>
+                        </div>
+                        <div class="spec-point">
+                            <span class="spec-pt-label">Tooling</span>
+                            <span class="spec-pt-val">ODIS / proprietary</span>
+                        </div>
+                        <div class="spec-point">
+                            <span class="spec-pt-label">Report</span>
+                            <span class="spec-pt-val">Detailed Cell Level</span>
+                        </div>
+                        <div class="spec-point">
+                            <span class="spec-pt-label">Warranty</span>
+                            <span class="spec-pt-val">6-Month Guarantee</span>
+                        </div>
+                    </div>
+                    <div class="ev-footer">
+                        <div class="ev-price">
+                            <span class="price-amount">$180</span>
+                            <span class="price-unit">/ slot</span>
+                        </div>
+                        <button onclick="bookItem('Service', 'EV Battery Deep Diagnostics', 180)" class="card-btn">Book Slot</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 5: Electric Motor Diagnostic -->
+            <div class="ev-card" data-category="service">
+                <div class="ev-image">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.77 3.77z"/>
+                    </svg>
+                </div>
+                <div class="ev-info">
+                    <div class="ev-header">
+                        <h3 class="ev-name">Drive Motor Calibration</h3>
+                        <span class="ev-type-badge">Tuning Service</span>
+                    </div>
+                    <p class="ev-desc">Recalibration of the inverter switching frequencies, motor controller settings, and torque mapping curves.</p>
+                    <div class="ev-specs">
+                        <div class="spec-point">
+                            <span class="spec-pt-label">Duration</span>
+                            <span class="spec-pt-val">1.5 Hours</span>
+                        </div>
+                        <div class="spec-point">
+                            <span class="spec-pt-label">Equipment</span>
+                            <span class="spec-pt-val">Dyno Bench Test</span>
+                        </div>
+                        <div class="spec-point">
+                            <span class="spec-pt-label">Performance</span>
+                            <span class="spec-pt-val">+5% Efficiency Gain</span>
+                        </div>
+                        <div class="spec-point">
+                            <span class="spec-pt-label">Technicians</span>
+                            <span class="spec-pt-val">Certified EV Expert</span>
+                        </div>
+                    </div>
+                    <div class="ev-footer">
+                        <div class="ev-price">
+                            <span class="price-amount">$140</span>
+                            <span class="price-unit">/ slot</span>
+                        </div>
+                        <button onclick="bookItem('Service', 'Drive Motor Calibration', 140)" class="card-btn">Book Slot</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 6: Supercharger Station Slot -->
+            <div class="ev-card" data-category="service">
+                <div class="ev-image">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" fill="currentColor" opacity="0.1"/>
+                        <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+                    </svg>
+                </div>
+                <div class="ev-info">
+                    <div class="ev-header">
+                        <h3 class="ev-name">VIP Supercharger Slot</h3>
+                        <span class="ev-type-badge">Charging Service</span>
+                    </div>
+                    <p class="ev-desc">Pre-reserved ultra-fast charging slot (up to 350kW liquid cooled). Includes private lounge lounge access.</p>
+                    <div class="ev-specs">
+                        <div class="spec-point">
+                            <span class="spec-pt-label">Rate</span>
+                            <span class="spec-pt-val">350 kW Max</span>
+                        </div>
+                        <div class="spec-point">
+                            <span class="spec-pt-label">Amenities</span>
+                            <span class="spec-pt-val">Coffee & WiFi lounge</span>
+                        </div>
+                        <div class="spec-point">
+                            <span class="spec-pt-label">Duration</span>
+                            <span class="spec-pt-val">Up to 45 mins</span>
+                        </div>
+                        <div class="spec-point">
+                            <span class="spec-pt-label">Connector</span>
+                            <span class="spec-pt-val">CCS2 / NACS</span>
+                        </div>
+                    </div>
+                    <div class="ev-footer">
+                        <div class="ev-price">
+                            <span class="price-amount">$30</span>
+                            <span class="price-unit">/ slot</span>
+                        </div>
+                        <button onclick="bookItem('Service', 'VIP Supercharger Slot', 30)" class="card-btn">Book Slot</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <a href="#" class="logo" style="margin-bottom: 1.5rem; display: inline-flex;">
+                    <span class="logo-dot"></span> EcoDrive
+                </a>
+                <p>Premium Web Engineering CCP project utilizing HTML, CSS, JavaScript, and an ASP.NET Core database backend.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="services.html">EV Catalog</a></li>
+                    <li><a href="contact.html">Book Now</a></li>
+                    <li><a href="admin.html">Admin Dashboard</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Services</h4>
+                <ul>
+                    <li><a href="services.html?filter=rental">EV Rentals</a></li>
+                    <li><a href="services.html?filter=service">Battery Diagnostic</a></li>
+                    <li><a href="services.html?filter=service">Supercharger Slot</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Join Our Newsletter</h4>
+                <p>Stay up to date with new EV additions and promotions.</p>
+                <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Subscribed!');">
+                    <input type="email" placeholder="Enter your email" required>
+                    <button type="submit">Join</button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 EcoDrive Technologies. All rights reserved.</p>
+            <p>Developed for Web Engineering Complex Computing Problem (CCP) Assignment.</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
